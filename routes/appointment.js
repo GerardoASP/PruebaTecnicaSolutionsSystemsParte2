@@ -11,6 +11,9 @@ router.get("/", appointmentController.getAppointments);
 /* http://localhost:3000/api/v1/appointments/1 */
 router.delete("/:id", appointmentController.removeAppointment);
 
+/* http://localhost:3000/api/v1/appointments/remove-by-name/name */
+router.delete("/:name", appointmentController.removeAppointmentByName);
+
 /* http://localhost:3000/api/v1/appointments/update-appointment/1 */
 router.put("/update-appointment/:id", appointmentController.updateAppointment);
 

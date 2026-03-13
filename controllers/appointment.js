@@ -143,6 +143,29 @@ const removeAppointment = async (req, res) => {
   }
 };
 
+const removeAppointmentByName = async (req, res) => {
+  try {
+
+    const {
+      nameAppointment,
+    } = req.body;
+
+    const result = await pool.query(
+      "DELETE FROM appointments WHERE name_appointment = $1 RETURNING *",
+      [nameAppointment]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({ message: "Appointment not found" });
+    }
+
+    res.status(204).json();
+
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
+};
+
 //Metodos Adicionales
 
 //Adicional al crud
@@ -173,6 +196,7 @@ module.exports = {
   getAppointments,
   updateAppointment,
   removeAppointment,
+  removeAppointmentByName,
   getAppointment,
   getAppointmentsByState
 }
